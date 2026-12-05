@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
-import { Controller, useForm } from 'react-hook-form';
+import { type Resolver, Controller, useForm } from 'react-hook-form';
 import { ChevronLeft, Share, SquarePen } from 'lucide-react';
 import { valibotResolver } from '@hookform/resolvers/valibot';
-import { type User, UserUpdateSchema } from '@repo/schemas';
+import { type User, type UserUpdate, UserUpdateSchema } from '@repo/schemas';
 
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -55,7 +55,7 @@ export function ProfileEdit({ user }: { user: User }) {
   };
 
   const { control, handleSubmit } = useForm({
-    resolver: valibotResolver(UserUpdateSchema),
+    resolver: valibotResolver(UserUpdateSchema) as Resolver<UserUpdate>,
     defaultValues: {
       username: user.username,
       displayName: user.displayName || user.username,
