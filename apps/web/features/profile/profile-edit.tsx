@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { Controller, useForm } from 'react-hook-form';
 import { ChevronLeft, Share, SquarePen } from 'lucide-react';
@@ -25,9 +25,34 @@ import {
 import { ProfileView } from './profile-view';
 import { updateUserAction } from './actions';
 
+function subscribe(callback: () => void) {
+  window.addEventListener('popstate', callback);
+  return () => window.removeEventListener('popstate', callback);
+}
+
+function getSnapshot() {
+  return new URLSearchParams(window.location.search).has('edit');
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function ProfileEdit({ user }: { user: User }) {
-  const [isEdit, setIsEdit] = useState(false);
-  const [hasMounted, setHasMounted] = useState(false);
+  const isEdit = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  const setIsEdit = (value: boolean) => {
+    const url = new URL(window.location.href);
+
+    if (value) {
+      url.searchParams.set('edit', '1');
+    } else {
+      url.searchParams.delete('edit');
+    }
+
+    window.history.pushState({}, '', url);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  };
 
   const { control, handleSubmit } = useForm({
     resolver: valibotResolver(UserUpdateSchema),
@@ -39,27 +64,6 @@ export function ProfileEdit({ user }: { user: User }) {
   });
 
   const t = useTranslations('Profile');
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-
-    setIsEdit(params.has('edit'));
-    setHasMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hasMounted) return;
-
-    const url = new URL(window.location.href);
-
-    if (isEdit) {
-      url.searchParams.set('edit', '1');
-    } else {
-      url.searchParams.delete('edit');
-    }
-
-    window.history.pushState({}, '', url);
-  }, [isEdit, hasMounted]);
 
   const onSubmit = handleSubmit(async (data) => {
     try {

@@ -11,9 +11,9 @@
   },
   "devDependencies": {
     "drizzle-kit": "^1.0.0-rc.5-ab785fc",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "turbo": "^2.11.13",
-    "typescript": "6.0.3"
+    "typescript": "7.0.2"
   },
   "devEngines": {
     "packageManager": {
