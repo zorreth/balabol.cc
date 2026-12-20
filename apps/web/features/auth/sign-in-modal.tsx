@@ -39,30 +39,30 @@ export async function SignInModal() {
             href={`${process.env.BACKEND_URL}/v1/auth/discord`}
             className={cn(
               buttonVariants({ variant: 'default', size: 'lg' }),
-              'bg-muted text-bg-muted-foreground hover:bg-muted text-base h-12 gap-3',
+              'text-base h-12 gap-3',
             )}
           >
-            <Discord /> {t('discord')}
+            <Discord className="fill-background" /> {t('discord')}
           </a>
 
           <a
             href={`${process.env.BACKEND_URL}/v1/auth/github`}
             className={cn(
               buttonVariants({ variant: 'default', size: 'lg' }),
-              'bg-muted text-bg-muted-foreground hover:bg-muted text-base h-12 gap-3',
+              'text-base h-12 gap-3',
             )}
           >
-            <GitHub /> {t('github')}
+            <GitHub className="fill-background" /> {t('github')}
           </a>
 
           <a
             href={`${process.env.BACKEND_URL}/v1/auth/google`}
             className={cn(
               buttonVariants({ variant: 'default', size: 'lg' }),
-              'bg-muted text-bg-muted-foreground hover:bg-muted text-base h-12 gap-3',
+              'text-base h-12 gap-3',
             )}
           >
-            <Google /> {t('google')}
+            <Google className="fill-background" /> {t('google')}
           </a>
         </div>
 
