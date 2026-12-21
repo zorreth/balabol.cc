@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { type Resolver, Controller, useForm } from 'react-hook-form';
 import { ChevronLeft, Share, SquarePen } from 'lucide-react';
@@ -39,6 +39,7 @@ function getServerSnapshot() {
 }
 
 export function ProfileEdit({ user }: { user: User }) {
+  const [shareState, setShareState] = useState<'idle' | 'success' | 'error'>('idle');
   const isEdit = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const setIsEdit = (value: boolean) => {
@@ -73,6 +74,23 @@ export function ProfileEdit({ user }: { user: User }) {
     }
   });
 
+  const onShare = async () => {
+    if (shareState !== 'idle') return;
+
+    const url = new URL(window.location.href);
+    url.search = '';
+
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setShareState('success');
+    } catch (error) {
+      console.error(error);
+      setShareState('error');
+    } finally {
+      setTimeout(() => setShareState('idle'), 1500);
+    }
+  };
+
   return (
     <>
       <header className="flex justify-between fixed w-screen px-4 top-4">
@@ -84,8 +102,13 @@ export function ProfileEdit({ user }: { user: User }) {
         </Link>
 
         <div className="flex items-center gap-4">
-          <Button variant="secondary" size="icon-lg">
+          <Button variant="secondary" size="lg" onClick={onShare}>
             <Share />
+            {shareState === 'idle'
+              ? t('share')
+              : shareState === 'success'
+                ? t('shareSuccess')
+                : t('shareError')}
           </Button>
 
           <div className="flex items-center gap-2">
