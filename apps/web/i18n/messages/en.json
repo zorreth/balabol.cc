@@ -36,6 +36,9 @@
     "server": "Failed to create a new user."
   },
   "Profile": {
+    "share": "Share",
+    "shareSuccess": "Copied!",
+    "shareError": "Failed to copy!",
     "editMode": "Edit Mode",
     "poweredBy": "POWERED BY",
     "update": "Update",
